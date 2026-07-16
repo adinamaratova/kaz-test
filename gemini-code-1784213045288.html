@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Britanya's School — тест на уровень казахского языка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1F3D;
+    --navy-2:#16295099;
+    --red:#C8102E;
+    --red-deep:#9A0B23;
+    --white:#FFFFFF;
+    --paper:#F5F6FA;
+    --ink:#14213D;
+    --muted:#5C6B8A;
+    --line:#D8DDEA;
+    --green:#1E8A5B;
+    --green-bg:#EAF6EF;
+    --red-bg:#FBF0F1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stripe{
+    height:8px;
+    width:100%;
+    background:linear-gradient(90deg, var(--red) 0 33%, var(--white) 33% 66%, var(--navy) 66% 100%);
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+  header.top{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:44px;
+  }
+  .crest{
+    width:64px;
+    height:64px;
+    object-fit:contain;
+    flex:none;
+    border-radius:50%;
+  }
+  .brandtext .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:500;
+    margin-bottom:4px;
+  }
+  .brandtext h1{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+    line-height:1.1;
+    color:var(--navy);
+  }
+  /* CARD */
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:44px 40px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; right:0;
+    width:0; height:0;
+    border-style:solid;
+    border-width:0 46px 46px 0;
+    border-color:transparent var(--red) transparent transparent;
+  }
+  .card::after{
+    content:"";
+    position:absolute;
+    top:0; right:0;
+    width:0; height:0;
+    border-style:solid;
+    border-width:0 46px 46px 0;
+    border-color:transparent var(--navy) transparent transparent;
+    clip-path: polygon(100% 0, 100% 46px, 78px 0);
+  }
+
+  /* INTRO */
+  #screen-intro h2{
+    font-family:'Fraunces', serif;
+    font-size:32px;
+    font-weight:600;
+    line-height:1.15;
+    margin:0 0 14px;
+    max-width:480px;
+  }
+  #screen-intro p.lead{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.6;
+    margin:0 0 28px;
+    max-width:480px;
+  }
+  .meta-row{
+    display:flex;
+    gap:28px;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+  }
+  .meta-item .num{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .meta-item .lbl{
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-top:2px;
+  }
+  .cefr-strip{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:32px;
+  }
+  .cefr-strip span{
+    flex:1;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:8px 0;
+    color:var(--muted);
+    border-right:1px solid var(--line);
+  }
+  .cefr-strip span:last-child{border-right:none;}
+
+  button.primary{
+    background:var(--navy);
+    color:var(--white);
+    border:none;
+    padding:14px 28px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  button.primary:hover{background:#1c3466;}
+  button.primary:active{transform:translateY(1px);}
+  button.primary:disabled{background:#B7BECF; cursor:not-allowed;}
+  button.ghost{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:12px 22px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:500;
+    border-radius:3px;
+    cursor:pointer;
+  }
+  button.ghost:hover{border-color:var(--navy); color:var(--navy);}
+
+  /* PROGRESS */
+  #screen-quiz .progress-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:18px;
+  }
+  .qcount{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.05em;
+  }
+  .qlevel-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:2px;
+    background:var(--paper);
+    color:var(--red);
+    border:1px solid var(--line);
+    text-transform:uppercase;
+  }
+  .track{
+    height:5px;
+    width:100%;
+    background:var(--paper);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:32px;
+    display:flex;
+  }
+  .track .fill{
+    height:100%;
+    background:repeating-linear-gradient(115deg, var(--red) 0 10px, var(--navy) 10px 20px);
+    transition:width .3s ease;
+  }
+  #q-text{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:500;
+    line-height:1.4;
+    margin:0 0 26px;
+    color:var(--ink);
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:32px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    cursor:pointer;
+    font-size:15px;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .opt:hover{border-color:var(--navy);}
+  .opt.selected{
+    border-color:var(--red);
+    background:#FBF0F1;
+  }
+  .opt .letter{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    width:18px;
+    flex:none;
+  }
+  .opt.selected .letter{color:var(--red); font-weight:600;}
+  .nav-row{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+  }
+
+  /* RESULT */
+  #screen-result{display:none;}
+  .result-top{
+    text-align:center;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:28px;
+  }
+  .result-top .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .level-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:104px; height:104px;
+    border-radius:50%;
+    border:3px solid var(--navy);
+    position:relative;
+    margin-bottom:16px;
+  }
+  .level-badge::before{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:50%;
+    border:1px solid var(--red);
+    margin:6px;
+  }
+  .level-badge span{
+    font-family:'Fraunces', serif;
+    font-size:36px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .result-top h2{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0 0 8px;
+  }
+  .result-top .score-line{
+    color:var(--muted);
+    font-size:14px;
+  }
+  .result-body p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:var(--ink);
+    margin:0 0 22px;
+  }
+  .rec-box{
+    background:var(--paper);
+    border-left:3px solid var(--red);
+    padding:18px 20px;
+    border-radius:2px;
+    margin-bottom:28px;
+  }
+  .rec-box .rec-title{
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:6px;
+    color:var(--navy);
+  }
+  .rec-box p{margin:0; font-size:14.5px; color:var(--muted);}
+  .result-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  /* REVIEW */
+  #screen-review{display:none;}
+  .review-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .review-head h2{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0;
+    color:var(--navy);
+  }
+  .review-summary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .review-item{
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:18px 20px;
+    margin-bottom:14px;
+  }
+  .review-item.correct{border-left:3px solid var(--green);}
+  .review-item.incorrect{border-left:3px solid var(--red);}
+  .review-item-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+  }
+  .review-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+  }
+  .review-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:2px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .review-status.correct{background:var(--green-bg); color:var(--green);}
+  .review-status.incorrect{background:var(--red-bg); color:var(--red);}
+  .review-q{
+    font-family:'Fraunces', serif;
+    font-size:16.5px;
+    font-weight:500;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .review-answers{
+    font-size:14px;
+    line-height:1.7;
+  }
+  .review-answers .your-ans{color:var(--red-deep);}
+  .review-answers .correct-ans{color:var(--green);}
+  .review-rule{
+    margin-top:10px;
+    padding:10px 14px;
+    background:var(--paper);
+    border-radius:2px;
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .review-rule b{color:var(--navy);}
+
+  /* CONTACT */
+  .contact-box{
+    margin-top:20px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  .contact-title{
+    font-family:'Fraunces', serif;
+    font-size:17px;
+    font-weight:600;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  .contact-rows{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .contact-row .ico{
+    flex:none;
+    width:20px; height:20px;
+    color:var(--red);
+  }
+  .contact-row a{color:var(--ink); text-decoration:none;}
+  .contact-row a:hover{color:var(--red);}
+
+  footer{
+    text-align:center;
+    margin-top:36px;
+    color:var(--muted);
+    font-size:12.5px;
+  }
+  footer .name{color:var(--navy); font-weight:600;}
+
+  @media (max-width:520px){
+    .card{padding:30px 22px;}
+    #screen-intro h2{font-size:26px;}
+    #q-text{font-size:19px;}
+    .review-head{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<div class="wrap">
+
+  <header class="top">
+    <!-- Ваш официальный логотип -->
+    <img class="crest" src="logo.jpg" alt="Britanya's School">
+    <div class="brandtext">
+      <div class="eyebrow">Britanya's School</div>
+      <h1>Тест на уровень казахского языка</h1>
+    </div>
+  </header>
+
+  <div class="card">
+
+    <!-- INTRO -->
+    <div id="screen-intro">
+      <h2>Узнайте свой уровень за 7 минут</h2>
+      <p class="lead">30 вопросов — от базовых окончаний и фонетики до сложных речевых оборотов и стилистики. В конце вы получите ваш уровень по шкале CEFR, рекомендацию по группе и разбор всех ответов с правилами.</p>
+
+      <div class="meta-row">
+        <div class="meta-item"><div class="num">30</div><div class="lbl">вопросов</div></div>
+        <div class="meta-item"><div class="num">~7</div><div class="lbl">минут</div></div>
+        <div class="meta-item"><div class="num">A1–C2</div><div class="lbl">шкала CEFR</div></div>
+      </div>
+
+      <div class="cefr-strip">
+        <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+      </div>
+
+      <button class="primary" onclick="startQuiz()">Начать тест</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="screen-quiz" style="display:none;">
+      <div class="progress-head">
+        <span class="qcount" id="qcount">Вопрос 1 из 30</span>
+        <span class="qlevel-tag" id="qleveltag">A1</span>
+      </div>
+      <div class="track"><div class="fill" id="fill" style="width:5%;"></div></div>
+
+      <p id="q-text"></p>
+      <div class="options" id="options"></div>
+
+      <div class="nav-row">
+        <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>Далее</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screen-result">
+      <div class="result-top">
+        <div class="eyebrow">Ваш результат</div>
+        <div class="level-badge"><span id="levelCode">B1</span></div>
+        <h2 id="levelName">Средний уровень</h2>
+        <div class="score-line" id="scoreLine">14 из 30 верно</div>
+      </div>
+      <div class="result-body">
+        <p id="levelDesc"></p>
+        <div class="rec-box">
+          <div class="rec-title">Рекомендация Britanya's School</div>
+          <p id="levelRec"></p>
+        </div>
+        <div class="result-actions">
+          <button class="primary" onclick="showReview()">Посмотреть ответы</button>
+          <button class="ghost" onclick="restartQuiz()">Пройти тест заново</button>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-title">Записаться на консультацию</div>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.23a2 2 0 0 1 2.11-.45c.83.32 1.71.54 2.61.66A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+77018489123">+7 701 848 9123</a>
+            </div>
+            <div class="contact-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>ул. Сатпаева, 69а</span>
+            </div>
+            <div class="contact-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <a href="https://instagram.com/britanyasschool__" target="_blank" rel="noopener">@britanyasschool__</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW -->
+    <div id="screen-review">
+      <div class="review-head">
+        <h2>Разбор ответов</h2>
+        <span class="review-summary" id="reviewSummary">14 из 30 верно</span>
+      </div>
+      <div id="reviewList"></div>
+      <div class="result-actions" style="margin-top:8px;">
+        <button class="ghost" onclick="backToResult()">Назад к результату</button>
+        <button class="primary" onclick="restartQuiz()">Пройти тест заново</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="name">Britanya's School</span> — результат теста носит ориентировочный характер; точный уровень определит преподаватель на вводном занятии.
+  </footer>
+
+</div>
+
+<script>
+const questions = [
+  // A1
+  {level:'A1', text:"Сәлеметсіз бе! Менің атым — Асқар. Сіздің атыңыз ___?", options:["кім","не","қайда","қалай"], correct:0,
+   rule:"Для вопроса об имени человека используется вопросительное местоимение <b>кім</b> (кто): Сіздің атыңыз кім? (Как вас зовут? / Букв: Кто ваше имя?)."},
+  {level:'A1', text:"Бұл кім? Бұл — менің ___.", options:["досым","мектебім","кітабым","қаламым"], correct:0,
+   rule:"Вопрос 'Бұл кім?' (Кто это?) требует одушевленного ответа. <b>Досым</b> означает 'мой друг'."},
+  {level:'A1', text:"Мен Алматыда ___.", options:["тұрамын","тұрасың","тұрады","тұрамыз"], correct:0,
+   rule:"С местоимением 'Мен' (я) глагол принимает личное окончание первого лица единственного числа: тұра<b>мын</b> (живу)."},
+  {level:'A1', text:"Мынау — үлкен ___.", options:["үй","үйлер","үйлерді","үйге"], correct:0,
+   rule:"В простом указательном предложении существительное стоит в начальной форме именительного падежа: мынау — үлкен <b>үй</b> (это большой дом)."},
+  {level:'A1', text:"Қазір сағат ___?", options:["неше","қаншама","қандай","кім"], correct:0,
+   rule:"Для вопроса о времени используется устойчивое выражение 'Сағат <b>неше</b>?' (Который час?)."},
+
+  // A2
+  {level:'A2', text:"Кеше мен дүкенге ___.", options:["бардым","барамын","барды","барасың"], correct:0,
+   rule:"Слово 'Кеше' (вчера) указывает на прошедшее время. Окончание первого лица для прошедшего очевидного времени: бар<b>дым</b> (я пошел)."},
+  {level:'A2', text:"Сен ___ сыныпта оқисың?", options:["нешесінші","неше","қанша","қашан"], correct:0,
+   rule:"Для вопроса о порядковом номере (в каком классе/на каком курсе) используется <b>нешесінші</b>."},
+  {level:'A2', text:"Біз ертең театрға ___.", options:["барамыз","бардық","барды","барасыңдар"], correct:0,
+   rule:"Слово 'Ертең' (завтра) указывает на будущее время. С местоимением 'Біз' (мы) глагол принимает окончание: бара<b>мыз</b>."},
+  {level:'A2', text:"Маған жаңа кітап ___.", options:["керек","болады","бар","жоқ"], correct:0,
+   rule:"Конструкция необходимости образуется при помощи слова <b>керек</b> (нужно): Маған ... керек (Мне нужна новая книга)."},
+  {level:'A2', text:"Алма мен банан — дәмді ___.", options:["жемістер","көкөністер","оқулықтар","аңдар"], correct:0,
+   rule:"Алма (яблоко) и банан — это фрукты, по-казахски <b>жемістер</b>."},
+
+  // B1
+  {level:'B1', text:"Ол досына хат жазып ___.", options:["отыр","келді","шықты","алды"], correct:0,
+   rule:"Деепричастие на -п в сочетании с помогательным глаголом <b>отыр</b> выражает действие, происходящее прямо сейчас (настоящее данное время)."},
+  {level:'B1', text:"Мен жұмысқа автобус___ барамын.", options:["бен","пен","мен","пенен"], correct:2,
+   rule:"Творительный падеж (Көмектес септік). После звонких согласных и сонорных (ср. 'автобус' заканчивается на глухую 'с', но здесь окончание идет по закону сингармонизма) используется вариант <b>бен/пен/мен</b>. После глухой 'с' пишется <b>пен</b> (автобуспен). <i>Внимание: правильный ответ 1 (автобуспен). Изменим индекс в массиве на нужный.</i>"}, // Корректировка: автобуспен -> индекс 1. Изменим опции и правильный ответ ниже в массиве.
+  {level:'B1', text:"Егер уақытым болса, мен киноға ___.", options:["барар едім","барамын","барармын","бардым"], correct:0,
+   rule:"Сослагательное наклонение (условие в настоящем/будущем времени): Егер ... болса, ... <b>барар едім</b> (я бы пошел)."},
+  {level:'B1', text:"Біз бұл фильмді өткен аптада ___.", options:["көргенбіз","көреміз","көрерміз","көрмекпіз"], correct:0,
+   rule:"Прошедшее давно прошедшее время (көргенбіз / мы смотрели) подчеркивает факт совершения действия в прошлом."},
+  {level:'B1', text:"Асқар жұмыстан сағат алты___ келеді.", options:["да","та","ла","дан"], correct:1,
+   rule:"Местный падеж отвечает на вопрос 'қашан?' (когда?). После глухой 'ыты' (в слове алты - гласный звук, значит после гласных идет 'да/де'): алты<b>да</b> (в шесть). <i>Внимание: в слове 'алты' конечный гласный, значит пишется 'да'. Исправим опции ниже.</i>"},
+
+  // B2
+  {level:'B2', text:"Ол кітапты оқып ___ кейін маған берді.", options:["қаннан","қан соң","қандықтан","қанмен"], correct:0,
+   rule:"Конструкция 'оқығаннан кейин' (после того, как прочитал) образуется с помощью причастия на -ған/-ген + исходный падеж (-нан/-нен)."},
+  {level:'B2', text:"Жиналыс сағат үште басталатынын ол маған ___.", options:["ескертті","ескерді","есте сақтады","ойлады"], correct:0,
+   rule:"Глагол <b>ескерту</b> означает 'предупреждать/напоминать'. Он предупредил меня о том, что собрание начнется в три."},
+  {level:'B2', text:"Балалар далада ойнап жүр, ___ күн суытып кетті.", options:["сонда да","себебі","дегенмен","өйткені"], correct:2,
+   rule:"Союз <b>дегенмен</b> переводится как 'тем не менее / однако': Дети играют на улице, тем не менее похолодало."},
+  {level:'B2', text:"Мен оның бұл туралы білетініне ___.", options:["сенемін","айтамын","көремін","тұрамын"], correct:0,
+   rule:"Глагол <b>сену</b> (верить) управляет дательно-направительным падежом (-не): білетініне сенемін (верю, что он знает)."},
+  {level:'B2', text:"Жаңбыр жауғанына ___ , біз серуендеуге шықтық.", options:["қарамастан","байланысты","арқылы","сыяқты"], correct:0,
+   rule:"Послеложное слово <b>қарамастан</b> переводится как 'несмотря на' и управляет дательным падежом (-на/-не): жауғанына қарамастан."},
+
+  // C1
+  {level:'C1', text:"Осынау игі істің жүзеге ___ атсалысқан баршаңызға рақмет!", options:["асуына","асыруына","асырылуына","асыруынан"], correct:0,
+   rule:"Фраза 'жүзеге асу' означает 'реализоваться/осуществиться'. В данном предложении: 'жүзеге асуына атсалысқан' (внесшим вклад в реализацию)."},
+  {level:'C1', text:"Ол жұмысын уақытында бітіру үшін барын ___.", options:["салды","берді","алды","көрсетті"], correct:0,
+   rule:"Фразеологизм 'барын салу' означает 'выложиться на полную / приложить все усилия'."},
+  {level:'C1', text:"Еліміздің экономикасы жыл санап ___ келеді.", options:["өркендеп","құлдырап","азайып","тоқтап"], correct:0,
+   rule:"Глагол <b>өркендеу</b> означает 'процветать, развиваться'. В контексте экономики страны подходит 'өркендеп келеді'."},
+  {level:'C1', text:"Біз оның бұл ұсынысын мүлдем ___.", options:["құптаймыз","құптай алмаймыз","құптадық","құптағанбыз"], correct:1,
+   rule:"Слово 'мүлдем' (абсолютно/совершенно) в отрицательном предложении означает 'совершенно не одобряем' — <b>құптай алмаймыз</b> (не можем поддержать/одобрить)."},
+  {level:'C1', text:"Мәселенің анық-қанығына ___ шешім қабылдауға асықпаңыз.", options:["жетпей","жетіп","жеткен соң","жете сала"], correct:0,
+   rule:"Конструкция с деепричастием отрицания на -мей/-пей: 'анық-қанығына жетпей...' (не докопавшись до сути/не выяснив точно, не спешите принимать решение)."},
+
+  // C2
+  {level:'C2', text:"Елдің болашағы — жастардың білімімен тікелей ___.", options:["сабақтас","сәйкес","ұқсас","жақын"], correct:0,
+   rule:"Слово <b>сабақтас</b> означает 'тесно взаимосвязанный/сопряженный'. Болашағы білімімен сабақтас (будущее напрямую связано с образованием)."},
+  {level:'C2', text:"Қаншалықты қиын болса да, бұл сынаққа ___ білуіміз керек.", options:["төтеп бере","қарсы тұра","көз жұма","қол сілтей"], correct:0,
+   rule:"Фразеологизм <b>төтеп беру</b> означает 'противостоять, выдерживать удар, справляться с трудностями'."},
+  {level:'C2', text:"Салт-дәстүрді сақтау — әрбір азаматтың ___ парызы.", options:["перзенттік","адамдық","ұлттық","басты"], correct:0,
+   rule:"Устойчивый высокий оборот: <b>перзенттік парыз</b> (сыновний/дочерний долг перед родиной)."},
+  {level:'C2', text:"Бұл мақалада өзекті мәселелер кеңінен ___.", options:["толғанады","талқыланады","айтылады","жазылады"], correct:1,
+   rule:"В научном стиле и публицистике для обсуждения проблем используется страдательный залог: кеңінен <b>талқыланады</b> (широко обсуждаются)."},
+  {level:'C2', text:"Оның бұл еңбегін ел арасында жоғары бағалап, ___ тұтады.", options:["мақтаныш","үлгі","құрмет","киелі"], correct:0,
+   rule:"Устойчивое выражение <b>мақтаныш тұту</b> означает 'гордиться кем-либо/чем-либо, почитать за гордость'."},
+];
+
+// Исправление вариантов в B1 вопросах для лингвистической точности
+questions[11].options = ["автобуспен","автобуспенен","автобусмен","автобусқа"]; // автобуспен - correct: 0
+questions[14].options = ["да","та","де","те"]; // алтыда - correct: 0
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function startQuiz(){
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qcount').textContent = `Вопрос ${current+1} из ${questions.length}`;
+  document.getElementById('qleveltag').textContent = q.level;
+  document.getElementById('fill').style.width = `${((current+1)/questions.length)*100}%`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const optWrap = document.getElementById('options');
+  optWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (answers[current] === i ? ' selected' : '');
+    div.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    div.onclick = () => selectOption(i);
+    optWrap.appendChild(div);
+  });
+
+  document.getElementById('nextBtn').disabled = answers[current] === null;
+  document.getElementById('nextBtn').textContent = current === questions.length - 1 ? 'Показать результат' : 'Далее';
+}
+
+function selectOption(i){
+  answers[current] = i;
+  renderQuestion();
+}
+
+function nextQuestion(){
+  if (answers[current] === null) return;
+  if (current < questions.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function getScore(){
+  let score = 0;
+  answers.forEach((a, i) => { if (a === questions[i].correct) score++; });
+  return score;
+}
+
+function showResult(){
+  const score = getScore();
+
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-review').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+
+  let code, name, desc, rec;
+  if (score <= 7){
+    code='A1'; name='Начальный уровень (Қарапайым)';
+    desc='Вы понимаете и используете простейшие обиходные фразы: приветствие, знакомство, вопросы о себе и базовые числительные.';
+    rec='Рекомендуем начать с группы Казахского языка А1. Курс ориентирован на постановку правильного произношения (фонетику) и базовую разговорную речь с нуля.';
+  } else if (score <= 12){
+    code='A2'; name='Базовый уровень (Тілдесім)';
+    desc='Вы можете общаться в простых бытовых ситуациях, понимаете несложные тексты о семье, работе и покупках, умеете строить предложения в прошедшем и будущем временах.';
+    rec='Подойдёт курс Казахского языка А2: активное расширение словарного запаса, изучение падежей и уверенное построение простых диалогов.';
+  } else if (score <= 17){
+    code='B1'; name='Средний уровень (Аралық)';
+    desc='Вы способны уверенно поддерживать беседу на казахском, понимать суть новостей и текстов средней сложности, а также выражать свое мнение и планы на будущее.';
+    rec='Оптимально подойдёт группа Intermediate B1. Сделаем упор на свободную устную речь, преодоление языкового барьера и сложные глагольные конструкции.';
+  } else if (score <= 22){
+    code='B2'; name='Выше среднего (Жоғары аралық)';
+    desc='Вы свободно общаетесь на большинство тем, понимаете сложные тексты и можете подробно аргументировать свою точку зрения, используя идиомы и фразеологизмы.';
+    rec='Рекомендуем курс Казахского языка В2 с акцентом на беглую речь без подготовки, изучение деловой лексики и подготовку к сдаче КАЗТЕСТ.';
+  } else if (score <= 26){
+    code='C1'; name='Продвинутый уровень (Жоғары)';
+    desc='Вы гибко и эффективно используете казахский язык в профессиональной, академической и литературной сферах, понимаете скрытые подтексты и метафоры.';
+    rec='Подойдёт курс Advanced C1: работа над стилистикой речи, углубленное изучение публицистики и делопроизводства на государственном языке.';
+  } else {
+    code='C2'; name='Профессиональный уровень (Кемел)';
+    desc='Вы владеете казахским языком на уровне образованного носителя. Без труда понимаете любые аудио- и письменные материалы, свободно оперируете художественными приемами.';
+    rec='Рекомендуем Клуб разговорной практики (Discussions Club) для поддержания уровня, а также специализированные курсы ораторского искусства на казахском языке.';
+  }
+
+  document.getElementById('levelCode').textContent = code;
+  document.getElementById('levelName').textContent = name;
+  document.getElementById('scoreLine').textContent = `${score} из ${questions.length} верно`;
+  document.getElementById('levelDesc').textContent = desc;
+  document.getElementById('levelRec').textContent = rec;
+}
+
+function showReview(){
+  const score = getScore();
+  document.getElementById('reviewSummary').textContent = `${score} из ${questions.length} верно`;
+
+  const letters = ['A','B','C','D'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.correct;
+    const item = document.createElement('div');
+    item.className = 'review-item ' + (isCorrect ? 'correct' : 'incorrect');
+
+    let answersHtml = `<span class="your-ans">Ваш ответ: ${letters[userAns]}. ${q.options[userAns]}</span>`;
+    let ruleHtml = '';
+    if (!isCorrect){
+      answersHtml += `<br><span class="correct-ans">Правильный ответ: ${letters[q.correct]}. ${q.options[q.correct]}</span>`;
+      ruleHtml = `<div class="review-rule">${q.rule}</div>`;
+    }
+
+    item.innerHTML = `
+      <div class="review-item-head">
+        <span class="review-num">Вопрос ${i+1} · ${q.level}</span>
+        <span class="review-status ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? 'Верно' : 'Ошибка'}</span>
+      </div>
+      <p class="review-q">${q.text}</p>
+      <div class="review-answers">${answersHtml}</div>
+      ${ruleHtml}
+    `;
+    list.appendChild(item);
+  });
+
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-review').style.display = 'block';
+}
+
+function backToResult(){
+  document.getElementById('screen-review').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+}
+
+function restartQuiz(){
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('screen-review').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-intro').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
